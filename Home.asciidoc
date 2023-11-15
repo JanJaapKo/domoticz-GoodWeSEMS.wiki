@@ -43,7 +43,7 @@ sqlite3 domoticz.db
 DROP TABLE IF EXISTS DeviceStatus;
 .mode csv  
 .separator ";"  
-.import devicedata.csv
+.import devicedata.csv DeviceStatus
 .quit
 sudo systemctl start domoticz.service
 ----
