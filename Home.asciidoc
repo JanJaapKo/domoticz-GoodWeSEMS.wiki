@@ -15,16 +15,37 @@ cd /home/pi/domoticz
 cp domoticz.db domoticz_<date>.bak   
 ----
 
+
 then, we're going to export the device defintion table to an csv file:  
 
 [source]
 ----
 sudo systemctl stop domoticz.service  
-sqlite3 domoticz.db  
+sqlite3 domoticz.db
 .mode csv  
 .separator ";"  
 .headers on  
-.output devicedata.csv    
+.output devicedata.csv
 select * from DeviceStatus;  
 .quit  
 ----
+
+Open the file devicedata.csv using an editor like Notepad++ on your domoticz device and do the following steps:
+. locate the lines for your inverter (they have the names you gave them)
+. the 3rd column now holds a generated ID (something like 000E0001 to 000E0012 but)
+. modify that value for all devices to the serial number of yor inverter (something like 54200DSN123R4567)
+. save the file
+
+Now we will import the csv back into the domoticz database:
+[source]
+----
+sqlite3 domoticz.db
+DROP TABLE IF EXISTS DeviceStatus;
+.mode csv  
+.separator ";"  
+.import devicedata.csv
+.quit
+sudo systemctl start domoticz.service
+----
+
+You are now ready to run with version 4 of the plugin!
