@@ -34,6 +34,7 @@ select * from DeviceStatus;
 ----
 
 Open the file devicedata.csv using an editor like Notepad++ on your domoticz device and do the following steps:
+
 . locate the lines for your inverter (they have the names you gave them)
 . the 3rd column now holds a generated ID (something like 000E0001 to 000E0012 but)
 . modify that value for all devices to the serial number of yor inverter (something like 54200DSN123R4567)
