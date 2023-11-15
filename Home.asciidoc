@@ -15,7 +15,6 @@ cd /home/pi/domoticz
 cp domoticz.db domoticz_<date>.bak   
 ----
 
-
 then, we're going to export the device defintion table to an csv file:  
 
 [source]
