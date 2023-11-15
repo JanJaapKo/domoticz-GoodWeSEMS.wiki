@@ -9,13 +9,16 @@ sudo apt-get install sqlite3
 ----
 
 Then, make a backup of the Domoticz database:  
-`cd /home/pi/domoticz  
+[source]
+----
+cd /home/pi/domoticz  
 cp domoticz.db domoticz_<date>.bak   
-
+----
 
 then, we're going to export the device defintion table to an csv file:  
 
-+
+[source]
+----
 sudo systemctl stop domoticz.service  
 sqlite3 domoticz.db  
 .mode csv  
@@ -24,4 +27,4 @@ sqlite3 domoticz.db
 .output devicedata.csv    
 select * from DeviceStatus;  
 .quit  
-+
+----
