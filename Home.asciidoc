@@ -1,12 +1,12 @@
-== Updating to extended framework (version 4)
+= Updating to extended framework (version 4)
 
 With the introduction to version 4, I have upgraded the plugin to the Domoticz Extended Framework. As a consequence, new devices will be created that do not contain the historic data. This can be prevented in 2 ways (first preferred as far less risky!!!) 
 
-=== Using convert devices
+== Using convert devices (preffered)
 Install the new version as a new hardware module and migrate the devices for which you want to preserve the history according the https://www.domoticz.com/wiki/Managing_Devices#Replace_device[Wiki: manage devices]. This is be far the easiest and safest migration.
 
 
-=== Using manual change to DB (you know what you're doing....)
+== Using manual change to DB (you know what you're doing....)
 Follow these steps to manually move the device definition to the new structure. So follow the below steps carefully!
 
 Start by installing sqllite if not already installed:  
